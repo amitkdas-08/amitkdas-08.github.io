@@ -4,3 +4,7 @@ CV_Latex/
 # Local editor/preview config
 .claude/
 design-md/
+
+# Local agent skills (not part of the site)
+.agents/
+skills-lock.json
