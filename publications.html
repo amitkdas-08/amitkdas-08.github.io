@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="stylesheet" href="css/style.css?v=3"><title>Publications — Amit Kumar Das</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="stylesheet" href="css/style.css?v=4"><title>Publications — Amit Kumar Das</title>
 <style>
 .pub-number{display:inline-block;min-width:32px;font-family:var(--font-mono);font-size:.8rem;color:var(--text-light);font-weight:600;vertical-align:top;padding-top:2px}
-.pub-venue-tag{font-family:var(--font-mono);font-size:.68rem;font-weight:700;color:var(--accent-dark);background:var(--accent-light);padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.03em}
+.pub-venue-tag{font-family:var(--font-mono);font-size:0.6875rem;font-weight:700;color:var(--accent-dark);background:var(--accent-light);padding:3px 9px;border-radius:4px;display:inline-block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.03em}
 .pub-venue-tag.underreview{background:var(--warm-light);color:#92400E}
 .pub-venue-tag.journal{background:#DBEAFE;color:#1E40AF}
 .pub-item{display:flex;gap:16px;padding:16px 10px;margin:0 -10px;border-bottom:1px solid var(--border);border-radius:8px;transition:background var(--tr)}
@@ -23,11 +23,11 @@
 .pub-action{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.71rem;font-weight:600;background:transparent;color:var(--text);border:1px solid var(--border);cursor:pointer;transition:all var(--tr);font-family:var(--font-body);text-decoration:none}
 .pub-action:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
 .pub-action.btn-link{cursor:pointer}
-.pub-action.scholar-badge{background:#4285F4;color:#fff;border-color:#4285F4}
-.pub-action.scholar-badge:hover{background:#3367D6;border-color:#3367D6;color:#fff}
-.pub-abstract,.pub-bib{display:none;margin-top:9px;padding:10px 12px;background:var(--bg-alt);border-left:3px solid var(--accent);border-radius:4px;font-size:.8rem;line-height:1.65;color:var(--text)}
+.pub-action.scholar-badge{background:#1967D2;color:#fff;border-color:#1967D2}
+.pub-action.scholar-badge:hover{background:#1557B0;border-color:#1557B0;color:#fff}
+.pub-abstract,.pub-bib{display:none;margin-top:9px;padding:10px 12px;background:var(--bg-alt);border:1px solid var(--border);border-radius:6px;font-size:.8rem;line-height:1.65;color:var(--text)}
 .pub-abstract.show,.pub-bib.show{display:block}
-.pub-bib{font-family:var(--font-mono);font-size:.73rem;white-space:pre-wrap;overflow-x:auto;border-left-color:var(--warm)}
+.pub-bib{font-family:var(--font-mono);font-size:.73rem;white-space:pre-wrap;overflow-x:auto}
 .pub-year-group .pub-year-label{font-family:var(--font-display);font-size:1.35rem;color:var(--dark);margin:26px 0 10px;padding-bottom:7px;border-bottom:2px solid var(--border)}
 </style>
 </head><body>
@@ -51,7 +51,7 @@
 <div class="filter-group"><button class="filter-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Type</button><div class="filter-dropdown"><button class="filter-option" onclick="addFilter('venuetype','journal')">Journal</button><button class="filter-option" onclick="addFilter('venuetype','conference')">Conference</button><button class="filter-option" onclick="addFilter('venuetype','workshop')">Workshop / EA / Poster</button></div></div>
 <div class="filter-group"><button class="filter-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Status</button><div class="filter-dropdown"><button class="filter-option" onclick="addFilter('status','published')">Published</button><button class="filter-option" onclick="addFilter('status','under-review')">Under Review</button></div></div>
 <div class="filter-group"><button class="filter-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Topic</button><div class="filter-dropdown"><button class="filter-option" onclick="addFilter('topic','LLM/NLP')">LLMs / NLP</button><button class="filter-option" onclick="addFilter('topic','Visualization')">Visualization</button><button class="filter-option" onclick="addFilter('topic','Accessibility')">Accessibility</button><button class="filter-option" onclick="addFilter('topic','Cloud/IoT')">Cloud/IoT</button><button class="filter-option" onclick="addFilter('topic','ML')">Machine Learning</button></div></div>
-<button class="filter-btn" onclick="clearAllFilters()" style="color:var(--coral);border-color:transparent;">Clear All</button>
+<button class="filter-btn" onclick="clearAllFilters()" style="color:#BE123C;border-color:transparent;">Clear All</button>
 </div>
 <div class="active-filters"></div>
 
