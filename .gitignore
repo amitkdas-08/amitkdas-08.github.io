@@ -8,3 +8,4 @@ design-md/
 # Local agent skills (not part of the site)
 .agents/
 skills-lock.json
+.mcp.json
