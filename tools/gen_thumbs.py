@@ -258,29 +258,51 @@ def tochi_personal():
     return b, c, "Heatmap of messages by Big Five traits with highlights: 2,040 participants and 99% lower survey cost"
 
 
-def visnoob():
-    c = "#0D9488"
-    b = bg("#F0FDFA")
-    # 3D pie (misleading)
-    b += E(46, 70, 32, 14, "#B91C1C") + R(14, 62, 64, 8, "#B91C1C") + E(46, 62, 32, 14, "#F87171")
-    b += P("M46 62 L46 48 A32 14 0 0 1 76 58 z", "#FCA5A5") + P("M46 62 L76 58 A32 14 0 0 1 30 74 z", "#FECACA")
-    b += C(70, 34, 9, "#FEF3C7", stroke="#D97706") + T(70, 38, "?", 11, "#B45309", 800, "middle")
-    b += T(46, 98, "misleading", 7.5, "#B91C1C", 600, "middle")
-    # stepper
-    for k, lab in enumerate(["spot", "learn", "fix"]):
-        y = 34 + k * 30
-        b += C(110, y, 9, c if k < 2 else "#FFFFFF", stroke=c, stroke_width=1.6)
-        b += T(110, y + 3.5, str(k + 1), 9, "#FFFFFF" if k < 2 else c, 700, "middle") + T(123, y + 3, lab, 7.5, INK, 600)
-        if k < 2:
-            b += L(110, y + 9, 110, y + 21, c, 1.6)
-    # clean bars
-    b += R(150, 24, 80, 96, "#FFFFFF", 6, stroke="#99F6E4")
-    for k, h in enumerate([58, 34, 20, 10]):
-        b += R(160 + k * 17, 106 - h, 12, h, c, 2, opacity=f"{1-k*.18:.2f}")
-    b += L(156, 106, 224, 106, MUTED)
-    b += C(222, 28, 8, "#22C55E") + P("M218 28 l3 3 l5 -6", stroke="#FFFFFF", stroke_width=1.8)
-    b += T(190, 134, "understandable", 7.5, c, 600, "middle")
-    return b, c, "A misleading 3D pie chart, a three-step guided tutorial, and the corrected bar chart"
+def beyond_prompts():
+    c = "#EA580C"
+    b = bg("#FFF7ED") + dotgrid("#FED7AA", 12, .7)
+    # a single prompt, struck out: the audit goes beyond it
+    b += bubble(10, 10, 78, 20, "#FFFFFF", "left", stroke="#FDBA74")
+    b += T(17, 23.5, "> one prompt", 7, MUTED, 600, fam=MONO) + L(15, 21.3, 83, 21.3, "#DC2626", 1, opacity=".85")
+    b += arrow(92, 22, 122, 50, MUTED, 1.2, 4.5)
+    b += T(230, 24, "agentic audit", 8, "#9A3412", 700, "end")
+    # the chart under audit: bars on a truncated y-axis
+    b += R(10, 40, 80, 98, "#FFFFFF", 6, stroke="#FED7AA")
+    for k, h in enumerate([30, 54, 42, 66]):
+        b += R(30 + k * 14, 124 - h, 10, h, "#FB923C", 1.5, opacity=f"{.5 + k * .16:.2f}")
+    b += L(22, 124, 86, 124, MUTED) + L(22, 50, 22, 124, MUTED)
+    b += PL([(18, 116), (26, 113), (18, 110), (26, 107)], "#DC2626", 1.4)
+    b += C(22, 111, 10, "none", stroke=c, stroke_width=2.2) + L(29, 118, 37, 126, c, 3.2, stroke_linecap="round")
+    b += L(60, 46, 60, 58, INK, 1.1) + PG([(60, 46), (68, 49), (60, 52)], "#DC2626")
+    # the agent loop: plan, inspect, measure, verify
+    cx, cy, r = 128, 84, 26
+    b += C(cx, cy, r, "none", stroke="#FDBA74", stroke_width=1.6, stroke_dasharray="4 3")
+    for k in range(4):
+        a = -math.pi / 2 + k * math.pi / 2
+        b += C(cx + r * math.cos(a), cy + r * math.sin(a), 5.5, c if k == 1 else "#FFFFFF", stroke=c, stroke_width=1.4)
+    for k in range(4):
+        a = -math.pi / 4 + k * math.pi / 2
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        tx, ty, nx, ny = -math.sin(a), math.cos(a), math.cos(a), math.sin(a)
+        b += PG([(x + 3.5 * tx, y + 3.5 * ty), (x - 2 * tx + 2.6 * nx, y - 2 * ty + 2.6 * ny),
+                 (x - 2 * tx - 2.6 * nx, y - 2 * ty - 2.6 * ny)], c)
+    b += L(cx, cy - 16, cx, cy - 10, INK, 1.4) + C(cx, cy - 17, 2.2, c)
+    b += R(cx - 12, cy - 10, 24, 19, INK, 5) + C(cx - 5, cy - 1, 2.6, "#FDBA74") + C(cx + 5, cy - 1, 2.6, "#FDBA74")
+    b += R(cx - 5, cy + 4, 10, 1.8, "#FDBA74", .9)
+    b += T(cx, 128, "agent loop", 6.6, "#9A3412", 700, "middle", fam=MONO)
+    b += arrow(161, 84, 168, 84, c, 1.4, 4.5)
+    # the audit report
+    b += P("M170 40 h48 l12 12 v86 h-60z", "#FFFFFF", stroke="#FED7AA") + P("M218 40 v12 h12", "#FFEDD5", stroke="#FED7AA")
+    b += T(177, 56, "AUDIT", 7.5, "#9A3412", 800, fam=MONO)
+    for k, (kind, w) in enumerate([("flag", 30), ("flag", 24), ("ok", 32), ("ok", 22)]):
+        y = 68 + k * 13
+        if kind == "flag":
+            b += L(179, y - 5, 179, y + 5, INK, 1.1) + PG([(179, y - 5), (186, y - 2.5), (179, y)], "#DC2626")
+        else:
+            b += P(f"M176.5 {y} l2.6 2.8 l5 -5.6", stroke="#16A34A", stroke_width=1.6, stroke_linecap="round", stroke_linejoin="round")
+        b += R(191, y - 2, w, 4, FAINT, 2)
+    b += R(177, 120, 46, 12, c, 6) + T(200, 128.5, "2 flags", 6.6, "#FFFFFF", 700, "middle")
+    return b, c, "A struck-out single prompt leads to an AI agent loop that audits a truncated-axis chart and files a report with two flags"
 
 
 def latent_dag():
@@ -1414,7 +1436,7 @@ ART = [
     ("Data2VizWiz", data2vizwiz),
     ("GraphWhisper", graphwhisper),
     ("Can LLM Understand Personal Perspectives", tochi_personal),
-    ("VisNoob", visnoob),
+    ("Beyond Prompts", beyond_prompts),
     ("Interpreting Latent Variables", latent_dag),
     ("What Catches the Eye", catches_eye),
     ("Making Charts Speak", making_charts_speak),
